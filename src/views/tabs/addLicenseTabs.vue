@@ -140,6 +140,7 @@ const onLicenseInput = (
               <TextFieldView
                 :key="`${item.code}-${inputVersions[item.code] ?? 0}`"
                 type="number"
+                min="0"
                 density="compact"
                 variant="outlined"
                 placeholder="変更件数"

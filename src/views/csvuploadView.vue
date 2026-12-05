@@ -32,6 +32,7 @@ const onFile = (e: Event) => {
   }
 };
 const message = ref();
+const messageType = ref<"success" | "error">("success");
 const onUpload = () => {
   const formDataTemp = new FormData();
   if (selectedFile) {
@@ -43,10 +44,13 @@ const onUpload = () => {
 
   updateCsvExam(formDataTemp)
     .then(() => {
+      messageType.value = "success";
       message.value = "データの登録成功しました";
     })
-    .catch(() => {
-      message.value = "データの登録失敗しました";
+    .catch((error) => {
+      messageType.value = "error";
+      message.value =
+        error.response?.data?.message || "データの登録失敗しました";
     });
 };
 const onFormt = () => {
@@ -134,12 +138,21 @@ const headers = ref([
 
     <v-window v-model="tab" class="mt-2">
       <v-window-item value="1">
-        <AlertView type="success" :text="message" v-if="message"></AlertView>
+        <AlertView
+          :type="messageType"
+          :text="message"
+          v-if="message"
+          style="white-space: pre-line"
+        ></AlertView>
         <h4>取込方法の選択</h4>
         <RadioView
           :items="csvUpload"
           :default="csvUploadType"
-          @onChange="(e) => (csvUploadType = e)"
+          @onChange="
+            (e) => {
+              if (typeof e === 'number') csvUploadType = e;
+            }
+          "
         ></RadioView>
         <fileUpload
           @onClick="onUpload"
