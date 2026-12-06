@@ -5,6 +5,7 @@ import { recordExamLog } from "@/services/examLogService";
 import { ExamBasePayload } from "@/types/examBaj3";
 import ExamApiService from "@/services/ExamApiService";
 import type { LocationQueryValue } from "vue-router";
+import ExamBAJ3ApiService from "@/services/ExamBAJ3ApiService";
 
 export const useExamBaj3 = () => {
   const router = useRouter();
@@ -29,11 +30,23 @@ export const useExamBaj3 = () => {
 
     if (rlt.data !== "success") return false;
 
+    let resumePage = payload.page;
+
+    // 検査開始時に保存済みの回答状況を取得
+    if (payload.page === 1) {
+      const res = await ExamBAJ3ApiService.getBAJ3({
+        testparts_id: payload.testparts_id,
+        page: 1,
+      });
+
+      resumePage = Number(res.data.allowed_page);
+    }
+
     await router.replace({
       name: payload.page == 5 ? "ExamBaj3TakeFin" : "examBaj3Take",
       params: {
         testparts_id: payload.testparts_id,
-        page: payload.page,
+        page: resumePage,
       },
       query: { k: payload.params },
     });
