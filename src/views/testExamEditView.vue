@@ -84,13 +84,15 @@ const onEdit = () => {
     name: data.value.name,
     kana: data.value.kana,
     gender: data.value.gender,
-    email: data.value.email,
+    email: emailInput.value,
     password: data.value.birth,
     passflag: data.value.passflag,
     memo1: data.value.memo1,
     memo2: data.value.memo2,
   })
     .then(function () {
+      data.value.email = emailInput.value;
+      examDefault.value = emailInput.value;
       loadingFlag.value = false;
       alertflag.value = true;
     })
@@ -130,6 +132,7 @@ const onChecked = (e: boolean) => {
   } else {
     data.value.email = examDefault.value;
   }
+  emailInput.value = data.value.email;
 };
 
 // メインのバリデーション関数

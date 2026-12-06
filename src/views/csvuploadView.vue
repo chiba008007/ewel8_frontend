@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import PartnerAdmin from "../components/PartnerAdmin.vue";
-import pankuzuTest from "../components/pankuzuTest.vue";
+import pankuzuMain from "../components/pankuzuMain.vue";
 import RadioView from "@/components/RadioView.vue";
 import { csvUpload } from "@/plugins/const";
 import fileUpload from "@/components/fileUpload.vue";
@@ -57,7 +57,13 @@ const onFormt = () => {
   csvFormat(tmp);
 };
 const onBack = () => {
-  router.push({ name: "testLists", params: { id: params.id } });
+  router.push({
+    name: "testExamList",
+    params: {
+      id: params.id,
+      testid: params.testid,
+    },
+  });
 };
 
 const onPankuzu = ref(false);
@@ -75,10 +81,10 @@ type typed = {
   filename: string;
   filepath: string;
   type: number;
+  memo: string;
 };
 const dataList = ref<Array<typed>>([]);
 getCsvUploadList(tmp).then((res) => {
-  console.log(res.data);
   res.data.map((value: typed) => {
     dataList.value.push({
       date: value.date,
@@ -87,9 +93,9 @@ getCsvUploadList(tmp).then((res) => {
       filename: value.filename,
       filepath: value.filepath,
       type: value.type,
+      memo: value.memo,
     });
   });
-  console.log(dataList.value);
 });
 const headers = ref([
   {
@@ -112,11 +118,15 @@ const headers = ref([
     title: "ファイル名",
     sortable: false,
   },
+  {
+    title: "失敗理由",
+    sortable: false,
+  },
 ]);
 </script>
 <template>
   <PartnerAdmin coded="customer" />
-  <pankuzuTest
+  <pankuzuMain
     :adminhref="{
       pageName: 'testList',
       href: 'testLists',
@@ -129,8 +139,8 @@ const headers = ref([
     }"
     :adminhref3="{ pageName: 'csvupload' }"
     @onEnabled="(e:boolean) => (onPankuzu = e)"
-  ></pankuzuTest>
-  <div v-if="onPankuzu" class="mx-3">
+  ></pankuzuMain>
+  <div class="mx-3">
     <v-tabs v-model="tab">
       <v-tab value="1">取込方法の選択</v-tab>
       <v-tab value="2">履歴</v-tab>
@@ -237,6 +247,9 @@ const headers = ref([
                       <v-icon>mdi-download</v-icon>
                       {{ item.filepath }}
                     </v-btn>
+                  </td>
+                  <td style="white-space: pre-line">
+                    {{ item.type === 2 ? item.memo : "" }}
                   </td>
                 </tr>
               </template>

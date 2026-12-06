@@ -95,7 +95,10 @@ const params = router.currentRoute.value.params;
 let tmp = {
   user_id: params.id,
   test_id: params.testid,
-  partner_id: user.getSession("partner_id"),
+  partner_id:
+    user.userdata.type === "customer"
+      ? user.userdata.partner_id
+      : user.getSession("partner_id"),
 };
 // 同じ場所に追加
 type TestTableHeader = {
@@ -682,8 +685,14 @@ const clearFilters = () => {
         </v-data-table>
         <div class="pa-2">
           <div class="d-flex">
-            <excelDownload text="エクセルダウンロード"></excelDownload>
-            <csvDownload text="CSVダウンロード"></csvDownload>
+            <excelDownload
+              v-if="user.userdata.type === 'admin'"
+              text="エクセルダウンロード"
+            ></excelDownload>
+            <csvDownload
+              text="CSVダウンロード"
+              v-if="user.userdata.type === 'admin'"
+            ></csvDownload>
             <ButtonView
               text="CSVアップロード"
               color="secondary"
@@ -694,6 +703,7 @@ const clearFilters = () => {
               text="PDF一括ダウンロード"
               color="secondary"
               @onClick="onPdfDownload()"
+              v-if="user.userdata.type === 'admin'"
             ></ButtonView>
           </div>
         </div>

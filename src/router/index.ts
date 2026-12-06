@@ -452,6 +452,7 @@ const routes: Array<RouteRecordRaw> = [
     component: testAddView,
     meta: {
       requiresAuth: true,
+      allowedRoles: ["admin"],
       customerAccessCheck: true,
     },
   },
@@ -461,6 +462,7 @@ const routes: Array<RouteRecordRaw> = [
     component: testAddView,
     meta: {
       requiresAuth: true,
+      allowedRoles: ["admin"],
     },
   },
   {
@@ -469,6 +471,8 @@ const routes: Array<RouteRecordRaw> = [
     component: testDeleteView,
     meta: {
       requiresAuth: true,
+      allowedRoles: ["admin"],
+      customerAccessCheck: true,
     },
   },
   {
@@ -477,6 +481,8 @@ const routes: Array<RouteRecordRaw> = [
     component: testAddView,
     meta: {
       requiresAuth: true,
+      allowedRoles: ["admin"],
+      customerAccessCheck: true,
     },
   },
   {
@@ -485,6 +491,8 @@ const routes: Array<RouteRecordRaw> = [
     component: testQrView,
     meta: {
       requiresAuth: true,
+      allowedRoles: ["admin", "customer"],
+      customerAccessCheck: true,
     },
   },
   {
@@ -493,6 +501,8 @@ const routes: Array<RouteRecordRaw> = [
     component: testExamListView,
     meta: {
       requiresAuth: true,
+      allowedRoles: ["admin", "customer"],
+      customerAccessCheck: true,
     },
   },
   {
@@ -501,6 +511,8 @@ const routes: Array<RouteRecordRaw> = [
     component: testExamEditView,
     meta: {
       requiresAuth: true,
+      allowedRoles: ["admin", "customer"],
+      customerAccessCheck: true,
     },
   },
   // CSVアップロード
@@ -510,6 +522,8 @@ const routes: Array<RouteRecordRaw> = [
     component: csvuploadView,
     meta: {
       requiresAuth: true,
+      allowedRoles: ["admin", "customer"],
+      customerAccessCheck: true,
     },
   },
   // PDF一括ダウンロード
@@ -519,6 +533,8 @@ const routes: Array<RouteRecordRaw> = [
     component: pdfdownloadView,
     meta: {
       requiresAuth: true,
+      allowedRoles: ["admin", "customer"],
+      customerAccessCheck: true,
     },
   },
 

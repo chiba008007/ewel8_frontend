@@ -100,7 +100,9 @@ onMounted(() => {
 
   // 初期表示時に一覧取得
   fetchTestList();
-  fetchExamList();
+  if (type === D_ADMIN || type === D_CUSTOMER) {
+    fetchExamList();
+  }
 });
 
 const tableHeight = ref(100);
