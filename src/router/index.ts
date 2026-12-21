@@ -452,7 +452,7 @@ const routes: Array<RouteRecordRaw> = [
     component: testAddView,
     meta: {
       requiresAuth: true,
-      allowedRoles: ["admin"],
+      allowedRoles: ["admin", "partner"],
       customerAccessCheck: true,
     },
   },

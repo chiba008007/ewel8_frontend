@@ -104,14 +104,17 @@ const onBlurButton = async () => {
 const postBlur = (e: string, type: string) => {
   if (type === "post1") inputData.value.post1 = e;
   if (type === "post2") inputData.value.post2 = e;
+
+  // ここで郵便番号を保持する
+  inputData.value.postCode =
+    inputData.value.post1 + "-" + inputData.value.post2;
+
   if (inputData.value.post1 && inputData.value.post2) {
     new YubinBangoCore(inputData.value.post1 + inputData.value.post2, function (
       addr: any
     ) {
       inputData.value.preftext = addr.region;
       inputData.value.addressText = addr.street;
-      inputData.value.postCode =
-        inputData.value.post1 + "-" + inputData.value.post2;
     });
   }
 };

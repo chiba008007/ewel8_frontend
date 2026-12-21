@@ -275,10 +275,10 @@ const registButtonDisabled = computed(
             ></CheckboxView>
             <TextFieldView
               class="ml-2"
-              :value="data.email"
+              :value="emailInput"
               :maxlength="8"
               :rules="emailRules"
-              @onKeyup="(val:string) => (emailInput = val)"
+              @onInput="(val:string) => (emailInput = val)"
             ></TextFieldView>
           </div>
           <p>
