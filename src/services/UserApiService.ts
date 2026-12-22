@@ -114,7 +114,7 @@ class UserApiService {
   async getUserLisence(data: object): Promise<object> {
     return await httpAuth.post("/api/user/getUserLisence", data);
   }
-  getUserLisenceCalc(data: object): Promise<object> {
+  getUserLisenceCalc(data: object) {
     return httpAuth.post("/api/user/getUserLisenceCalc", data);
   }
   async getUserData(data: object) {

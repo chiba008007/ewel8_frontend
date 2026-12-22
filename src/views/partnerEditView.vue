@@ -12,7 +12,7 @@ import addPrefCodeForm from "../components/addPrefCodeForm.vue";
 import ComponentButton from "../components/ButtonView.vue";
 import PartnerAdmin from "../components/PartnerAdmin.vue";
 import ComponentAlert from "../components/AlertView.vue";
-import { requiredValue, checkPassword } from "../plugins/validate";
+import { requiredValue, checkPasswordEdit } from "../plugins/validate";
 import { textString } from "@/plugins/const";
 import pankuzuMain from "@/components/pankuzuMain.vue";
 import ProgressView from "@/components/ProgressView.vue";
@@ -64,7 +64,8 @@ const fetchInitialData = async () => {
 
     // API値をフォームに反映する
     form.value.post = String(entries?.post_code ?? "");
-    form.value.preftext = String(entries?.pref ?? "");
+    form.value.preftext =
+      String(entries?.pref ?? "") === "0" ? "" : String(entries?.pref ?? "");
     form.value.addressText = String(entries?.address1 ?? "");
     form.value.addressText2 = String(entries?.address2 ?? "");
     form.value.tel = String(entries?.tel ?? "");
@@ -109,10 +110,12 @@ const addRegist = () => {
     id: paramId,
     password: form.value.password,
     post_code: form.value.post,
-    pref: prefs.value.find(
-      (pref: { id: string; name: string }) =>
-        pref.id === form.value.preftext || pref.name === form.value.preftext
-    ).name,
+    pref:
+      prefs.value.find(
+        (pref: { id: string; name: string }) =>
+          String(pref.id) === form.value.preftext ||
+          pref.name === form.value.preftext
+      )?.name ?? null,
     address1: form.value.addressText,
     address2: form.value.addressText2,
     tel: form.value.tel,
@@ -135,7 +138,7 @@ const addRegist = () => {
 };
 
 const passwordInvalid = computed(
-  () => checkPassword(form.value.password, "edit") !== true
+  () => checkPasswordEdit(form.value.password) !== true
 );
 </script>
 <template>
@@ -198,7 +201,7 @@ const passwordInvalid = computed(
                 :passwordFlag="true"
                 :maxlength="15"
                 :value="form.password"
-                :rules="[(e) => checkPassword(e, 'edit')]"
+                :rules="[checkPasswordEdit]"
                 @onBlur="(e) => (form.password = e)"
               ></addPartnerForm>
               <addPostCodeForm

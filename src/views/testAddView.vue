@@ -49,6 +49,7 @@ import { useTestParts } from "@/composables/useTestParts";
 import CardViewEAIa from "@/components/CardViewEAIa.vue";
 import CardViewEAIb from "@/components/CardViewEAIb.vue";
 import { D_ADMIN } from "@/plugins/const";
+import UserApiService from "@/services/UserApiService";
 
 const { applyTestParts } = useTestParts();
 const router = useRouter();
@@ -385,8 +386,13 @@ const onClick = () => {
     inputTestPart.value.VFJ.examPersonName = VFJName;
   }
   try {
-    TestApiService.setTest(tmp).then((res) => {
+    TestApiService.setTest(tmp).then(async () => {
       alertFlag.value = true;
+      const res = await UserApiService.getUserLisenceCalc({
+        user_id: tmpid,
+        customer_id: partner_id,
+      });
+      lisenceViewCalc.value = res.data;
     });
   } catch (e) {
     alert("regist error");

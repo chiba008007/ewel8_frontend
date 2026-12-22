@@ -13,7 +13,7 @@ const buildPayload = (form: PartnerForm) => {
     password: form.password,
 
     post_code: `${form.post1}-${form.post2}`,
-    pref: form.pref,
+    pref: !form.pref || form.pref === "0" ? null : form.pref,
     address1: form.address1,
     address2: form.address2,
     tel: form.tel,
