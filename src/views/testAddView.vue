@@ -48,13 +48,14 @@ import ProgressView from "@/components/ProgressView.vue";
 import { useTestParts } from "@/composables/useTestParts";
 import CardViewEAIa from "@/components/CardViewEAIa.vue";
 import CardViewEAIb from "@/components/CardViewEAIb.vue";
-import { D_ADMIN } from "@/plugins/const";
 import UserApiService from "@/services/UserApiService";
+import { D_ADMIN, D_PARTNER } from "@/plugins/const";
 
 const { applyTestParts } = useTestParts();
 const router = useRouter();
 const route = useRoute();
 const user = useStoreUser();
+const isPartner = computed(() => user.userdata.type === D_PARTNER);
 
 const tmpid = route.params.id;
 const editid = route.params?.edit_id ? route.params?.edit_id : 0;
@@ -350,6 +351,13 @@ const alertFlag = ref(false);
  */
 const onClick = () => {
   alertFlag.value = false;
+
+  // パートナー企業のPFS出力PDF自動設定
+  if (isPartner.value && inputTestPart.value.PFS.status) {
+    inputPDf.value[7].value = true;
+    inputPDf.value[23].value = true;
+  }
+
   let tmp = {
     partner_id: partner_id,
     customer_id: tmpid,
@@ -643,7 +651,7 @@ watch(
         検査種別
       </v-badge>
     </v-tab>
-    <v-tab :value="2">出力PDF選択</v-tab>
+    <v-tab v-if="!isPartner" :value="2">出力PDF選択</v-tab>
   </v-tabs>
   <div class="ma-2">
     <AlertView
@@ -667,7 +675,7 @@ watch(
       @onClick="tab = Number(tab) - 1"
     />
     <ButtonView
-      v-if="tab <= 1"
+      v-if="tab < (isPartner ? 1 : 2)"
       text="次へ"
       color="lime"
       class="mt-3 mb-3"
@@ -1162,7 +1170,7 @@ watch(
           </v-row>
         </section>
       </v-window-item>
-      <v-window-item :value="2">
+      <v-window-item v-if="!isPartner" :value="2">
         <section class="pa-2">
           <addPDFForm
             title="PDF出力制限"
